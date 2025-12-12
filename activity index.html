@@ -1,525 +1,183 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>【限时免费】通义千问 Qwen 模型线下 Workshop｜开源·高效·低成本</title>
-  <style>
-    /* 全局样式 */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>“未来科技峰会” 2026</title>
+    <style>
+        /* -------------------------- */
+        /* CSS 样式部分 - 控制外观 */
+        /* -------------------------- */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f9; /* 浅灰色背景 */
+            color: #333;
+            line-height: 1.6;
+        }
 
-    body {
-      background-color: #f9fbfd;
-      color: #333;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
+        /* 头部导航栏 */
+        header {
+            background-color: #007bff; /* 蓝色主题色 */
+            color: white;
+            padding: 15px 0;
+            text-align: center;
+        }
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
 
-    /* 背景装饰 */
-    .wave {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 120px;
-      background: url('https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png') repeat-x;
-      transform: translateY(-70px);
-      opacity: 0.1;
-      z-index: -1;
-    }
+        /* 主体内容区域 */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
 
-    /* 头部导航 */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.5rem 5%;
-      background: white;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-      position: fixed;
-      width: 100%;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 1px solid #eaeaea;
-    }
+        /* 倒计时样式 */
+        #countdown-section {
+            background-color: #ffc107; /* 警告黄色 */
+            color: #333;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
 
-    .logo {
-      font-size: 1.6rem;
-      font-weight: bold;
-      color: #000;
-    }
+        #countdown {
+            font-size: 2.5em;
+            color: #dc3545; /* 红色强调 */
+            margin-top: 5px;
+        }
 
-    .logo span {
-      color: #ff6a00;
-    }
+        /* 活动详情卡片 */
+        .event-detail {
+            margin-bottom: 30px;
+            padding: 20px;
+            border-left: 5px solid #007bff;
+            background-color: #e9f7ff;
+            border-radius: 4px;
+        }
 
-    nav a {
-      color: #555;
-      text-decoration: none;
-      font-size: 1.1rem;
-      margin-left: 2rem;
-    }
+        .event-detail h2 {
+            color: #007bff;
+            margin-top: 0;
+            border-bottom: 2px solid #007bff33;
+            padding-bottom: 5px;
+        }
 
-    nav a:hover {
-      color: #ff6a00;
-    }
+        /* 注册按钮 */
+        .register-button {
+            display: inline-block;
+            background-color: #28a745; /* 绿色按钮 */
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: background-color 0.3s;
+        }
 
-    /* 主视觉区 */
-    .hero {
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      text-align: center;
-      padding: 0 20px;
-      background: linear-gradient(135deg, #fff8f0 0%, #e6f7ff 100%);
-      position: relative;
-      overflow: hidden;
-    }
+        .register-button:hover {
+            background-color: #1e7e34;
+        }
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -100px;
-      right: -100px;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: #ffd9b3;
-      opacity: 0.2;
-      z-index: -1;
-    }
-
-    .hero h1 {
-      font-size: 3.4rem;
-      margin-bottom: 1rem;
-      color: #1a1a1a;
-    }
-
-    .hero h1 span {
-      color: #ff6a00;
-    }
-
-    .hero p {
-      font-size: 1.4rem;
-      color: #555;
-      max-width: 900px;
-      margin: 0 auto 2.5rem;
-    }
-
-    .cta-button {
-      padding: 1rem 2.8rem;
-      font-size: 1.3rem;
-      background: linear-gradient(90deg, #ff8c00, #ff6a00);
-      color: white;
-      border: none;
-      border-radius: 60px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      box-shadow: 0 5px 15px rgba(255, 106, 0, 0.3);
-    }
-
-    .cta-button:hover {
-      transform: scale(1.05);
-      box-shadow: 0 8px 25px rgba(255, 106, 0, 0.5);
-    }
-
-    /* 特性模块 */
-    .features {
-      padding: 6rem 0;
-      background: white;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 2.6rem;
-      margin-bottom: 1.5rem;
-      color: #1a1a1a;
-    }
-
-    .section-subtitle {
-      text-align: center;
-      color: #666;
-      max-width: 800px;
-      margin: 0 auto 3rem;
-      font-size: 1.2rem;
-    }
-
-    .feature-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2.5rem;
-    }
-
-    .card {
-      background: #f5f9ff;
-      border-radius: 16px;
-      padding: 2rem;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.05);
-      transition: transform 0.3s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-10px);
-    }
-
-    .card-icon {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-    }
-
-    .opensource { color: #2d8c00; }
-    .performance { color: #005aa8; }
-    .pricing { color: #ff6a00; }
-
-    .card h3 {
-      font-size: 1.6rem;
-      margin-bottom: 1rem;
-      color: #1a1a1a;
-    }
-
-    /* Workshop 内容介绍 */
-    .workshop {
-      padding: 6rem 0;
-      background: #f0f8ff;
-    }
-
-    .agenda {
-      max-width: 900px;
-      margin: 0 auto;
-      background: white;
-      border-radius: 20px;
-      padding: 3rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-    }
-
-    .agenda-item {
-      margin-bottom: 2.5rem;
-      position: relative;
-      padding-left: 3rem;
-    }
-
-    .agenda-item::before {
-      content: '▶';
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: #ff6a00;
-      font-weight: bold;
-    }
-
-    .agenda-time {
-      font-weight: bold;
-      color: #ff6a00;
-      margin-bottom: 0.5rem;
-    }
-
-    /* 报名表单 */
-    .enroll {
-      padding: 6rem 0;
-      text-align: center;
-    }
-
-    .enroll-form {
-      max-width: 600px;
-      margin: 0 auto;
-      background: white;
-      padding: 3rem;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    }
-
-    .form-group {
-      margin-bottom: 1.5rem;
-      text-align: left;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 0.5rem;
-      color: #333;
-      font-weight: 500;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      padding: 12px 15px;
-      border: 1px solid #ddd;
-      border-radius: 10px;
-      font-size: 1rem;
-      background: #fafafa;
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 1rem;
-      font-size: 1.2rem;
-      background: linear-gradient(90deg, #ff8c00, #ff6a00);
-      color: white;
-      border: none;
-      border-radius: 50px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .submit-btn:hover {
-      background: linear-gradient(90deg, #ff6a00, #e55000);
-    }
-
-    /* 合作伙伴与认证 */
-    .partners {
-      padding: 4rem 0;
-      text-align: center;
-      color: #666;
-    }
-
-    .partner-logos {
-      display: flex;
-      justify-content: center;
-      gap: 3rem;
-      margin-top: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .partner-logo {
-      height: 50px;
-      opacity: 0.7;
-      transition: opacity 0.3s;
-    }
-
-    .partner-logo:hover {
-      opacity: 1;
-    }
-
-    /* 页脚 */
-    footer {
-      text-align: center;
-      padding: 3rem 2rem;
-      background: #1a1a1a;
-      color: #aaa;
-      font-size: 0.95rem;
-    }
-
-    footer a {
-      color: #99cbee;
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* 响应式 */
-    @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 2.6rem;
-      }
-      .hero p {
-        font-size: 1.1rem;
-      }
-      nav a {
-        margin-left: 1rem;
-        font-size: 0.95rem;
-      }
-      .enroll-form {
-        padding: 2rem;
-      }
-    }
-  </style>
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #333;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
 </head>
 <body>
 
-  <!-- 波浪背景 -->
-  <div class="wave"></div>
+    <header>
+        <h1>🌟 未来科技峰会 2026 🌟</h1>
+        <p>探索 AI、反重力理论与新能源的未来</p>
+    </header>
 
-  <!-- 导航栏 -->
-  <header>
-    <div class="logo">Qwen<span>Workshop</span></div>
-    <nav>
-      <a href="#features">核心优势</a>
-      <a href="#workshop">活动内容</a>
-      <a href="#enroll">立即报名</a>
-    </nav>
-  </header>
-
-  <!-- 主视觉 -->
-  <section class="hero">
     <div class="container">
-      <h1>通义千问 Qwen 模型<br><span>线下实战 Workshop</span></h1>
-      <p>走进中国最强大的开源大模型之一 —— Qwen，亲手部署、调优、应用，解锁 AI 无限可能！</p>
-      <button class="cta-button" onclick="document.getElementById('enroll').scrollIntoView({ behavior: 'smooth' })">
-        立即报名 · 限时免费
-      </button>
+
+        <div id="countdown-section">
+            距离活动开始还有：
+            <div id="countdown"></div>
+        </div>
+
+        <div class="event-detail">
+            <h2>🌍 活动概览</h2>
+            <p><strong>主题：</strong> 穿越界限：人工智能与未来能源的融合</p>
+            <p><strong>日期：</strong> 2026 年 5 月 15 日 - 5 月 17 日</p>
+            <p><strong>地点：</strong> 国际会展中心 | 三号厅</p>
+            <p>本次峰会将汇集全球顶尖科学家、技术领袖和政策制定者，共同探讨突破性技术如何重塑我们的世界。</p>
+        </div>
+
+        <div class="event-detail">
+            <h2>🕒 核心议程亮点</h2>
+            <ul>
+                <li><strong>5 月 15 日：</strong> 开幕式与主旨演讲：**“AI驱动的零碳未来”** (主讲人：张博士)</li>
+                <li><strong>5 月 16 日：</strong> 专题研讨会：**反重力物理的数学模型与应用挑战**</li>
+                <li><strong>5 月 17 日：</strong> 闭幕与圆桌论坛：**投资下一代能源技术**</li>
+            </ul>
+        </div>
+
+        <div class="event-detail" style="text-align: center;">
+            <h2>🎟️ 立即报名</h2>
+            <p>名额有限，请尽快锁定您的席位！</p>
+            <a href="https://example.com/register" class="register-button" target="_blank">点击此处免费注册</a>
+            <p style="margin-top: 20px;">如有疑问，请联系我们：<a href="mailto:info@example.com">info@example.com</a></p>
+        </div>
+        
     </div>
-  </section>
 
-  <!-- 核心优势 -->
-  <section id="features" class="features">
-    <div class="container">
-      <h2 class="section-title">为什么选择 Qwen？</h2>
-      <p class="section-subtitle">我们聚焦三大核心价值：开源开放、效果领先、成本极低，助力企业与开发者快速落地 AI 应用。</p>
+    <footer>
+        <p>© 2026 未来科技峰会组委会 版权所有</p>
+    </footer>
 
-      <div class="feature-cards">
-        <!-- 开源开放 -->
-        <div class="card">
-          <div class="card-icon opensource">🔓</div>
-          <h3>开源开放</h3>
-          <p>Qwen 是完全开源的大语言模型，支持本地部署、私有化训练。无黑盒风险，可审计、可定制、可商用，真正掌握在自己手中。</p>
-        </div>
+    <script>
+        // --------------------------
+        // JavaScript 倒计时部分 - 控制动态效果
+        // --------------------------
+        // 设定活动开始的日期和时间（目标日期：2026年5月15日 北京时间 9:00:00）
+        const eventDate = new Date("May 15, 2026 09:00:00").getTime();
 
-        <!-- 效果领先 -->
-        <div class="card">
-          <div class="card-icon performance">🚀</div>
-          <h3>效果领先</h3>
-          <p>在多个权威榜单中超越同类模型，支持超长上下文理解、多轮对话、代码生成等能力。中文表现尤为出色，是国产模型中的佼佼者。</p>
-        </div>
+        const x = setInterval(function() {
 
-        <!-- 价格优惠 -->
-        <div class="card">
-          <div class="card-icon pricing">💰</div>
-          <h3>价格优惠</h3>
-          <p>相比闭源 API 动辄每百万 token 数十元，Qwen 可免费下载使用，企业级服务也极具性价比，大幅降低 AI 落地门槛。</p>
-        </div>
-      </div>
-    </div>
-  </section>
+            // 获取当前时间
+            const now = new Date().getTime();
 
-  <!-- Workshop 内容 -->
-  <section id="workshop" class="workshop">
-    <div class="container">
-      <h2 class="section-title">Workshop 日程安排</h2>
-      <p class="section-subtitle">现场动手实践 + 专家答疑，带你从入门到实战</p>
+            // 计算剩余毫秒数
+            const distance = eventDate - now;
 
-      <div class="agenda">
-        <div class="agenda-item">
-          <div class="agenda-time">13:00 - 13:30</div>
-          <div class="agenda-title">签到 & 自由交流</div>
-        </div>
-        <div class="agenda-item">
-          <div class="agenda-time">13:30 - 14:15</div>
-          <div class="agenda-title">主题演讲：Qwen 的技术架构与生态演进</div>
-        </div>
-        <div class="agenda-item">
-          <div class="agenda-time">14:15 - 15:15</div>
-          <div class="agenda-title">实战一：如何在本地部署 Qwen 模型（CPU/GPU）</div>
-        </div>
-        <div class="agenda-item">
-          <div class="agenda-time">15:30 - 16:30</div>
-          <div class="agenda-title">实战二：基于 Qwen 构建客服机器人与文档助手</div>
-        </div>
-        <div class="agenda-item">
-          <div class="agenda-time">16:30 - 17:00</div>
-          <div class="agenda-title">问答环节 & 社区共建计划发布</div>
-        </div>
-      </div>
-    </div>
-  </section>
+            // 时间单位转换
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-  <!-- 报名表单 -->
-  <section id="enroll" class="enroll">
-    <div class="container">
-      <h2 class="section-title">立即报名参加</h2>
-      <p class="section-subtitle">座位有限，报名成功后将收到确认短信与地址指引</p>
+            // 将结果显示在 ID 为 "countdown" 的元素中
+            document.getElementById("countdown").innerHTML = 
+                days + " 天 " + hours + " 小时 " + minutes + " 分 " + seconds + " 秒 ";
 
-      <form class="enroll-form" id="registrationForm">
-        <div class="form-group">
-          <label for="name">姓名</label>
-          <input type="text" id="name" required placeholder="请输入您的真实姓名">
-        </div>
-        <div class="form-group">
-          <label for="phone">手机号</label>
-          <input type="tel" id="phone" required placeholder="用于接收活动通知">
-        </div>
-        <div class="form-group">
-          <label for="email">邮箱</label>
-          <input type="email" id="email" placeholder="接收资料包与回放链接">
-        </div>
-        <div class="form-group">
-          <label for="company">公司/学校（可选）</label>
-          <input type="text" id="company" placeholder="如：阿里云 / 清华大学">
-        </div>
-        <div class="form-group">
-          <label for="interest">您最感兴趣的方向？</label>
-          <select id="interest">
-            <option value="all">全部都感兴趣</option>
-            <option value="open-source">开源部署</option>
-            <option value="ai-app">AI 应用开发</option>
-            <option value="enterprise">企业集成方案</option>
-          </select>
-        </div>
-        <button type="submit" class="submit-btn">提交报名申请</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- 合作伙伴 -->
-  <section class="partners">
-    <div class="container">
-      <p>联合主办：<br>通义实验室 · 阿里云开发者社区 · 开源中国</p>
-      <div class="partner-logos">
-        <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="通义实验室" class="partner-logo">
-        <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="阿里云" class="partner-logo">
-        <img src="https://bailian-bmp-pre.oss-cn-hangzhou.aliyuncs.com/public/system_agent/PlaceHolder.png" alt="开源中国" class="partner-logo">
-      </div>
-    </div>
-  </section>
-
-  <!-- 页脚 -->
-  <footer>
-    <p>© 2025 通义千问官方团队 | 本活动面向开发者、企业技术负责人及高校师生开放</p>
-    <p>联系我们：<a href="mailto:qwen@alibabacloud.com">qwen@alibabacloud.com</a> | <a href="#">隐私政策</a></p>
-  </footer>
-
-  <script>
-    // 平滑滚动
-    document.querySelectorAll('nav a').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const targetId = this.getAttribute('href');
-        const targetElement = document.querySelector(targetId);
-        window.scrollTo({
-          top: targetElement.offsetTop - 80,
-          behavior: 'smooth'
-        });
-      });
-    });
-
-    // 表单提交处理
-    document.getElementById('registrationForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      const name = document.getElementById('name').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const email = document.getElementById('email').value.trim();
-
-      if (!name || !phone) {
-        alert('请填写必填信息！');
-        return;
-      }
-
-      if (!/^1[3-9]\d{9}$/.test(phone)) {
-        alert('请输入有效的中国大陆手机号');
-        return;
-      }
-
-      alert(`🎉 报名成功！${name} 您好，我们已发送确认邮件至 ${email}。\n工作人员将在24小时内与您联系，请保持电话畅通。`);
-      this.reset();
-    });
-  </script>
+            // 如果倒计时结束
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "🎉 活动正在进行中！";
+            }
+        }, 1000);
+    </script>
 
 </body>
 </html>
